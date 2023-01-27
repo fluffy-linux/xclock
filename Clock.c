@@ -218,6 +218,8 @@ static XtResource resources[] = {
      offset(utime), XtRImmediate, (XtPointer) FALSE},
     {XtNanalog, XtCBoolean, XtRBoolean, sizeof(Boolean),
      offset(analog), XtRImmediate, (XtPointer) TRUE},
+    {XtNanalog24, XtCBoolean, XtRBoolean, sizeof(Boolean),
+     offset(analog24), XtRImmediate, (XtPointer) FALSE},
     {XtNtwentyfour, XtCBoolean, XtRBoolean, sizeof(Boolean),
      offset(twentyfour), XtRImmediate, (XtPointer) TRUE},
     {XtNbrief, XtCBoolean, XtRBoolean, sizeof(Boolean),
@@ -858,6 +860,9 @@ Initialize(Widget request, Widget new, ArgList args, Cardinal * num_args)
     else
         valuemask &= ~GCFont;   /* use server default font */
 
+    if (w->clock.analog24)
+      w->clock.analog = True;
+
     min_width = min_height = ANALOG_SIZE_DEFAULT;
     if (!w->clock.analog) {
         char *str;
@@ -1313,14 +1318,17 @@ RenderClock(ClockWidget w, const struct tm *tm, const struct timeval *tv,
     if (w->clock.update < 1.0)
         sec += tv->tv_usec / 1000000.0;
     hour_hand_angle = tm->tm_hour * 300 + tm->tm_min * 5 + sec / 12.0;
+    if (w->clock.analog24)
+        hour_hand_angle /= 2.0;
 
     for (int zidx = 0; zidx < CLOCK_ELEMENTS; zidx++) {
         switch (w->clock.z_order.elements[zidx]) {
         case 'T': // render major ticks
             if (includeFace)
-                for (int i = 0; i < 12; i++)
-                  RenderShape(w, i * 300, &w->clock.major_shape,
-                              &w->clock.major_color, draw);
+                for (int i = 0; i < (w->clock.analog24 ? 24 : 12); i++)
+                    RenderShape(w, i * (w->clock.analog24 ? 150 : 300),
+                                &w->clock.major_shape,
+                                &w->clock.major_color, draw);
             break;
         case 't': // render minor ticks
             if (includeFace)
@@ -1877,9 +1885,9 @@ clock_tic(XtPointer client_data, XtIntervalId * id)
             w->clock.segbuffptr = w->clock.segbuff;
             w->clock.numseg = 0;
             /*
-             * Calculate the hour hand, fill it in with its
+             * Calculate the minute hand, fill it in with its
              * color and then outline it.  Next, do the same
-             * with the minute hand.  This is a cheap hidden
+             * with the hour hand.  This is a cheap hidden
              * line algorithm.
              */
             DrawHand(w,
@@ -1894,9 +1902,12 @@ clock_tic(XtPointer client_data, XtIntervalId * id)
                        win, w->clock.HighGC,
                        w->clock.segbuff, VERTICES_IN_HANDS, CoordModeOrigin);
             w->clock.hour = w->clock.segbuffptr;
+            int hour_hand_angle = tm.tm_hour * 300 + tm.tm_min * 5;
+            if (w->clock.analog24)
+                hour_hand_angle /= 2;
             DrawHand(w,
                      w->clock.hour_hand_length, w->clock.hand_width,
-                     tm.tm_hour * 300 + tm.tm_min * 5);
+                     hour_hand_angle);
             if (w->clock.Hdpixel != w->core.background_pixel) {
                 XFillPolygon(dpy,
                              win, w->clock.HandGC,
@@ -2142,6 +2153,11 @@ DrawSecond(ClockWidget w, Dimension length, Dimension width,
     SetSeg(w, w->clock.centerX + clock_round(offset * sinangle), w->clock.centerY - clock_round(offset * cosangle),     /* 2-----3 */
            w->clock.centerX + clock_round(ms + wc),
            w->clock.centerY - clock_round(mc - ws));
+    if (w->clock.numseg + 1 >= SEG_BUFF_SIZE)
+        XtErrorMsg("bug", "tooManySegments",
+                   "XtToolkitError",
+                   "SEG_BUFF_SIZE is too small",
+                   (String *) NULL, (Cardinal *) NULL);
     w->clock.segbuffptr->x = x;
     w->clock.segbuffptr++->y = y;
     w->clock.numseg++;
@@ -2150,6 +2166,11 @@ DrawSecond(ClockWidget w, Dimension length, Dimension width,
 static void
 SetSeg(ClockWidget w, int x1, int y1, int x2, int y2)
 {
+    if (w->clock.numseg + 2 >= SEG_BUFF_SIZE)
+        XtErrorMsg("bug", "tooManySegments",
+                   "XtToolkitError",
+                   "SEG_BUFF_SIZE is too small",
+                   (String *) NULL, (Cardinal *) NULL);
     w->clock.segbuffptr->x = x1;
     w->clock.segbuffptr++->y = y1;
     w->clock.segbuffptr->x = x2;
@@ -2158,8 +2179,7 @@ SetSeg(ClockWidget w, int x1, int y1, int x2, int y2)
 }
 
 /*
- *  Draw the clock face (every fifth tick-mark is longer
- *  than the others).
+ *  Draw the clock face.
  */
 static void
 DrawClockFace(ClockWidget w)
@@ -2170,11 +2190,12 @@ DrawClockFace(ClockWidget w)
 
     w->clock.segbuffptr = w->clock.segbuff;
     w->clock.numseg = 0;
-    for (i = 0; i < 60; i++) {
-        DrawLine(w, ((i % 5) == 0 ?
-                     w->clock.second_hand_length :
-                     (w->clock.radius - delta)), w->clock.radius, i * 60);
-    }
+    for (i = 0; i < (w->clock.analog24 ? 24 : 12); i++)
+        DrawLine(w, w->clock.second_hand_length, w->clock.radius,
+                 i * (w->clock.analog24 ? 150 : 300));
+    for (i = 0; i < 60; i++)
+        if ((i % 5) != 0)
+            DrawLine(w, w->clock.radius - delta, w->clock.radius, i * 60);
     /*
      * Go ahead and draw it.
      */
@@ -2262,7 +2283,13 @@ SetValues(Widget gcurrent, Widget grequest, Widget gnew,
     if (new->clock.padding != current->clock.padding)
         redisplay = TRUE;
 
+    if (new->clock.analog24)
+        new->clock.analog = TRUE;
+
     if (new->clock.analog != current->clock.analog)
+        redisplay = TRUE;
+
+    if (new->clock.analog24 != current->clock.analog24)
         redisplay = TRUE;
 
     if (new->clock.font != current->clock.font)
