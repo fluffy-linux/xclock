@@ -161,7 +161,7 @@ main(int argc, char *argv[])
     XtAppContext app_con;
 
 #ifndef NO_I18N
-    char *locale_name = setlocale(LC_ALL,"");
+    const char *locale_name = setlocale(LC_ALL, "");
     XtSetLanguageProc ( NULL, NULL, NULL );
 
     if(!locale_name || 0 == strcmp(locale_name,"C")) {
