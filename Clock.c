@@ -117,8 +117,6 @@ extern Boolean no_locale;       /* if True, use old (unlocalized) behaviour */
 /* Private Definitions */
 
 #define VERTICES_IN_HANDS	6       /* to draw triangle */
-#define PI			3.14159265358979
-#define TWOPI			(2. * PI)
 
 #define MINOR_TICK_FRACT	95
 #define SECOND_HAND_FRACT	90
