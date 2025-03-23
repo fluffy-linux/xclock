@@ -175,7 +175,14 @@ main(int argc, char *argv[])
     toplevel = XtOpenApplication(&app_con, "XClock",
 				 options, XtNumber(options), &argc, argv, NULL,
 				 sessionShellWidgetClass, NULL, ZERO);
-    if (argc != 1) Syntax(argv[0]);
+    if (argc > 1) {
+	fputs("Unrecognized argument(s):", stderr);
+	for (int a = 1; a < argc; a++) {
+	    fprintf(stderr, " %s", argv[a]);
+	}
+	fputs("\n\n", stderr);
+	Syntax(argv[0]);
+    }
     XtAddCallback(toplevel, XtNdieCallback, die, NULL);
     XtAddCallback(toplevel, XtNsaveCallback, save, NULL);
     XtAppAddActions (app_con, xclock_actions, XtNumber(xclock_actions));
