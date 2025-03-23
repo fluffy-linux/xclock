@@ -101,7 +101,7 @@ static Atom wm_delete_window;
  * Report the syntax for calling xclock.
  */
 static void _X_NORETURN
-Syntax(const char *call)
+Syntax(const char *call, int exitstatus)
 {
     fprintf (stderr, "Usage: %s %s", call,
 	    "[-analog] [-bw <pixels>] [-digital] [-brief]\n"
@@ -113,8 +113,9 @@ Syntax(const char *call)
 #ifdef XRENDER
 	    "       [-[no]render] [-face <face name>] [-sharp]\n"
 #endif
-	    "       [-geometry geom] [-twelve] [-twentyfour]\n\n");
-    exit(1);
+	    "       [-geometry geom] [-twelve] [-twentyfour]\n"
+            "       [-help | -version]\n");
+    exit(exitstatus);
 }
 
 static void _X_NORETURN
@@ -172,6 +173,22 @@ main(int argc, char *argv[])
     }
 #endif
 
+    /* Handle args that don't require opening a display */
+    for (int a = 1; a < argc; a++) {
+	const char *argn = argv[a];
+	/* accept single or double dash for -help & -version */
+	if (argn[0] == '-' && argn[1] == '-') {
+	    argn++;
+	}
+	if (strcmp(argn, "-help") == 0) {
+	    Syntax(argv[0], EXIT_SUCCESS);
+	}
+	if (strcmp(argn, "-version") == 0) {
+	    puts(PACKAGE_STRING);
+	    exit(EXIT_SUCCESS);
+	}
+    }
+
     toplevel = XtOpenApplication(&app_con, "XClock",
 				 options, XtNumber(options), &argc, argv, NULL,
 				 sessionShellWidgetClass, NULL, ZERO);
@@ -181,7 +198,7 @@ main(int argc, char *argv[])
 	    fprintf(stderr, " %s", argv[a]);
 	}
 	fputs("\n\n", stderr);
-	Syntax(argv[0]);
+	Syntax(argv[0], EXIT_FAILURE);
     }
     XtAddCallback(toplevel, XtNdieCallback, die, NULL);
     XtAddCallback(toplevel, XtNsaveCallback, save, NULL);

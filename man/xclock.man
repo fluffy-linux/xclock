@@ -29,16 +29,16 @@
 .SH NAME
 xclock \- analog / digital clock for X
 .SH SYNOPSIS
-\fBxclock\fP [ \fB\-help\fP ] [ \fB\-analog\fP | \fB\-digital\fP ]
-[ \fB\-brief\fP ] [ \fB\-chime\fP ] [ \fB\-hd\fP \fIcolor\fP ]
-[ \fB\-hl\fP \fIcolor\fP ] [ \fB\-update\fP \fIseconds\fP ]
-[ \fB\-strftime\fP \fIformat\fP ]
-[ \fB\-twelve\fP | \fB-twentyfour\fP | \fB-utime\fP ]
+.nf
+\fBxclock\fP [ \fB\-help\fP | \fB\-version\fP ] [ \fB\-analog\fP | \fB\-digital\fP ] \
+[ \fB\-brief\fP ] [ \fB\-chime\fP ]
+    [ \fB\-hd\fP \fIcolor\fP ] [ \fB\-hl\fP \fIcolor\fP ] \
+[ \fB\-update\fP \fIseconds\fP ] [ \fB\-strftime\fP \fIformat\fP ]
+    [ \fB\-twelve\fP | \fB-twentyfour\fP | \fB-utime\fP ] \
 [ \fB\-padding\fP \fInumber\fP ]
-[ \fB\-norender\fP ]
-[ \fB\-render\fP ]
-[ \fB\-sharp\fP ]
+    [ \fB\-norender\fP ] [ \fB\-render\fP ] [ \fB\-sharp\fP ] \
 [ \fB\-face\fP \fIpattern\fP ]
+.fi
 .SH DESCRIPTION
 The
 .I xclock
@@ -130,6 +130,10 @@ fontconfig face format described in the
 .I Font Names
 section of
 .IR fonts.conf (__filemansuffix__).
+.TP 8
+.B \-version
+This option indicates that the program version should be printed, followed
+by the command exiting without opening a clock window.
 .SH X DEFAULTS
 This program uses the
 .I Clock
