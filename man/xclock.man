@@ -249,6 +249,85 @@ The color of the major scale ticks (i. e. each five minutes).
 .B minorColor (\fPclass\fB Foreground)
 The color of the minor scale ticks (between major ticks).
 .TP 8
+.B amColor (\fPclass\fB Foreground)
+The color of the AM marker.
+.TP 8
+.B pmColor (\fPclass\fB Foreground)
+The color of the PM marker.
+.TP 8
+.B fixed1Color (\fPclass\fB Foreground)
+The color of fixed element 1.
+.TP 8
+.B fixed2Color (\fPclass\fB Foreground)
+The color of fixed element 2.
+.TP 8
+.B fixed3Color (\fPclass\fB Foreground)
+The color of fixed element 3.
+.TP 8
+.B hourShape (\fPclass\fB String)
+The shape of the hour hand.
+.sp
+The shape is given as a series of points, each group of 3 points describing a
+triangle. A point can be given as \fB(X, Y)\fP where \fB(0, 0)\fP is at the
+center of the clock face, \fB(0, 100)\fP at the top perimeter when the hand is
+pointing up and \fB(100, 0)\fP at the right perimeter when the hand is pointing
+up. A point can also be given as an integer index where \fB0\fP refers to the
+first point, \fB-1\fP to the previous point etc. Anywhere outside parentheses,
+you may transform the coordinate system, affecting all subsequent coordinates:
+\fBrA\fP rotates the coordinate system clockwise by angle \fBA\fP, \fBwF\fP /
+\fBhF\fP scales the x / y coordinate respectively by factor \fBF\fP, and
+\fBxL\fP / \fByL\fP translates the coordinate system along x / y respectively by
+length \fBL\fP. An empty string will render as nothing.
+.TP 8
+.B minuteShape (\fPclass\fB String)
+The shape of the minute hand.
+.TP 8
+.B secondShape (\fPclass\fB String)
+The shape of the second hand.
+.TP 8
+.B majorShape (\fPclass\fB String)
+The shape of the major scale ticks (i. e. each five minutes).
+.TP 8
+.B minorShape (\fPclass\fB String)
+The shape of the minor scale ticks (between major ticks).
+.TP 8
+.B amShape (\fPclass\fB String)
+The shape of the AM marker.
+.TP 8
+.B pmShape (\fPclass\fB String)
+The shape of the PM marker.
+.TP 8
+.B fixed1Shape (\fPclass\fB String)
+The shape of fixed element 1.
+Fixed elements will not rotate, allowing you to design the clock face
+arbitrarily.
+.TP 8
+.B fixed2Shape (\fPclass\fB String)
+The shape of fixed element 2.
+.TP 8
+.B fixed3Shape (\fPclass\fB String)
+The shape of fixed element 3.
+.TP 8
+.B rotateAmpm (\fPclass\fB Boolean)
+If true, rotate the AM and PM markers at the same rate as the hour hand.
+.TP 8
+.B zOrder (\fPclass\fB String)
+A string describing the order in which clock elements are rendered.
+Each character designates one clock elements, as follows:
+.sp
+.nf
+\fBT\fR: major ticks
+\fBt\fR: minor ticks
+\fB1\fR: fixed element 1
+\fB2\fR: fixed element 2
+\fB3\fR: fixed element 3
+\fBa\fR: AM marker
+\fBp\fR: PM marker
+\fBh\fR: hour hand
+\fBm\fR: minute hand
+\fBs\fR: second hand
+.fi
+.TP 8
 .B proportional (\fPclass\fB Boolean)
 If true, make a proportional clock even if the window is not square.
 .SH WIDGETS
@@ -277,6 +356,9 @@ XClock.Clock.padding: 20
 XClock.Clock.font: fixed
 XClock.Clock.face: :pixelsize=50:antialias=true
 XClock.Clock.majorColor: #cc6050
+XClock.Clock.hourShape: (-5, 30) (0, 5) (0, 35) -2 -2 (5, 30) \\
+                        (-1, 37.5) (0, 38.5) (0, 36.5) -2 -2 (1, 37.5) \\
+                        (-1, 0) (0, 1) (0, -1) -2 -2 (1, 0)
 .fi
 .ft
 .sp
