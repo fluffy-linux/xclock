@@ -167,6 +167,7 @@ Specifies the color for the tick marks.
 The default depends on whether \fBreverseVideo\fP is specified.
 If \fBreverseVideo\fP is specified the default is \fBlwhite\fP,
 otherwise the default is \fBblack\fP.
+Note that this resource is not used when Xrender is in effect.
 .TP 8
 .B hands (\fPclass\fB Foreground)
 Specifies the color of the insides of the clock's hands.
@@ -257,6 +258,24 @@ XClock  xclock
         Clock  clock
 .fi
 .ft
+.sp
+.SH EXAMPLE USE OF X RESOURCES
+As an example, add the following to \(ti/.Xresources:
+.sp
+.ft CW
+.nf
+XClock.Clock.width: 600
+XClock.Clock.update: 0.1
+XClock.Clock.foreground: #cc6050
+XClock.Clock.analog: true
+XClock.Clock.padding: 20
+XClock.Clock.font: fixed
+XClock.Clock.face: :pixelsize=50:antialias=true
+XClock.Clock.majorColor: #cc6050
+.fi
+.ft
+.sp
+Then run \fBxrdb \(ti/.Xresources\fP and start \fBxclock\fP.
 .sp
 .SH ENVIRONMENT
 .PP
