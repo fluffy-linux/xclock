@@ -25,7 +25,7 @@
 .\"
 .\" $XFree86: xc/programs/xclock/xclock.man,v 1.15 2003/07/04 16:24:30 eich Exp $
 .\"
-.TH XCLOCK 1 __xorgversion__
+.TH XCLOCK 1 2025-05-18 __xorgversion__
 .SH NAME
 xclock \- analog / digital clock for X
 .SH SYNOPSIS
@@ -149,7 +149,6 @@ This program uses the
 .B Clock
 widget.
 It understands all of the core resource names and classes as well as:
-.PP
 .TP 8
 .B width (\fPclass\fB Width)
 Specifies the width of the clock.
@@ -213,7 +212,6 @@ Specifies whether or not the Xrender extension should be used for the display.
 The default is True if \fBxclock\fP has been compiled with Xrender support.
 .PP
 When Xrender is in effect, the following additional resources are understood:
-.PP
 .TP 8
 .B face (\fPclass\fB FaceName)
 Specify the pattern for the font to be used for the digital clock when
@@ -285,7 +283,6 @@ XClock.Clock.majorColor: #cc6050
 Then run \fBxrdb \(ti/.Xresources\fP and start \fBxclock\fP.
 .sp
 .SH ENVIRONMENT
-.PP
 .TP 8
 .B DISPLAY
 to get the default host and display number.
@@ -313,4 +310,3 @@ Tony Della Fera (MIT-Athena, DEC)
 Dave Mankins (MIT-Athena, BBN)
 .br
 Ed Moy (UC Berkeley)
-
