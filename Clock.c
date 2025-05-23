@@ -88,6 +88,7 @@ SOFTWARE.
 #include <X11/Xos.h>
 #include <X11/Xaw/XawInit.h>
 #include <math.h>
+#include <wchar.h>
 #if !defined(NO_I18N) && defined(HAVE_ICONV) && defined(HAVE_NL_LANGINFO)
 #include <iconv.h>
 #include <langinfo.h>
@@ -1421,6 +1422,26 @@ waittime(float _update, const struct timeval *tv, const struct tm *tm)
     return result;
 }
 
+// Return the number of bytes in the first code point in the string, or 0 if it
+// cannot be determined.
+static int firstchar_len(char* str, int len) {
+  mbstate_t st = {0};
+  int clen = mbrlen(str, len, &st);
+  if (clen == -1 || clen == -2) return 0;
+  return clen;
+}
+
+// Return the number of bytes in the last code point in the string, or 0 if it
+// cannot be determined.
+static int lastchar_len(char* str, int len) {
+  for (int i = len - 1; i >= 0; i--) {
+    mbstate_t st = {0};
+    int clen = mbrlen(&str[i], len - i, &st);
+    if (clen > 0 && i + clen == len) return clen;
+  }
+  return 0;
+}
+
 /* ARGSUSED */
 static void
 clock_tic(XtPointer client_data, XtIntervalId * id)
@@ -1474,9 +1495,13 @@ clock_tic(XtPointer client_data, XtIntervalId * id)
         if (len && time_ptr[len - 1] == '\n')
             time_ptr[--len] = '\0';
         prev_len = strlen(w->clock.prev_time_string);
-        for (i = 0; ((i < len) && (i < prev_len) &&
-                     (w->clock.prev_time_string[i] == time_ptr[i])); i++);
-
+        for (i = 0; (i < len) && (i < prev_len); ) {
+          int clen = firstchar_len(&time_ptr[i], len - i);
+          if (clen == 0 || i + clen > prev_len ||
+              memcmp(&w->clock.prev_time_string[i],
+                     &time_ptr[i], clen) != 0) break;
+          i += clen;
+        }
 #ifdef XRENDER
         if (w->clock.render) {
             XRectangle old_tail, new_tail, head;
@@ -1496,7 +1521,9 @@ clock_tic(XtPointer client_data, XtIntervalId * id)
                 RenderTextBounds(w, time_ptr, 0, i, &head, NULL, NULL);
                 if (!RenderRectIn(&head, &w->clock.damage))
                     break;
-                i--;
+                int clen = lastchar_len(time_ptr, i);
+                if (clen) i -= clen;
+                else i = 0;
             }
             RenderTextBounds(w, time_ptr, i, len, &new_tail, &x, &y);
             RenderClip(w);
