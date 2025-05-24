@@ -718,10 +718,10 @@ Initialize(Widget request, Widget new, ArgList args, Cardinal * num_args)
     myXGCV.foreground = w->clock.Hdpixel;
     w->clock.HandGC = XtGetGC((Widget) w, valuemask, &myXGCV);
 
-    /* make invalid update's use a default */
-    /*if (w->clock.update <= 0) w->clock.update = 60; */
-    w->clock.show_second_hand =
-        (abs((int) w->clock.update) <= SECOND_HAND_TIME);
+    /* make invalid updates use a default */
+    if (w->clock.update < 0.001)
+        w->clock.update = 60;
+    w->clock.show_second_hand = (w->clock.update <= SECOND_HAND_TIME);
     w->clock.numseg = 0;
     w->clock.interval_id = 0;
     memset(&w->clock.otm, '\0', sizeof(w->clock.otm));
