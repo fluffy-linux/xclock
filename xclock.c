@@ -85,7 +85,7 @@ static XrmOptionDescRec options[] = {
 {"-render",	"*clock.render",	XrmoptionNoArg,		"TRUE"},
 {"-norender",	"*clock.render",	XrmoptionNoArg,		"FALSE"},
 {"-sharp",	"*clock.sharp",		XrmoptionNoArg,		"TRUE"},
-{"-circular",	"*clock.circular",	XrmoptionNoArg,		"TRUE"},
+{"-proportional","*clock.proportional",	XrmoptionNoArg,		"TRUE"},
 #endif
 };
 
@@ -113,7 +113,7 @@ Syntax(const char *call, int exitstatus)
 	    "       [-rv] [-update <seconds>] [-display displayname]\n"
 #ifdef XRENDER
 	    "       [-[no]render] [-face <face name>] [-sharp]\n"
-	    "       [-circular]\n"
+	    "       [-proportional]\n"
 #endif
 	    "       [-geometry geom] [-twelve] [-twentyfour]\n"
             "       [-help | -version]\n");

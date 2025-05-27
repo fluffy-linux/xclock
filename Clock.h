@@ -130,8 +130,9 @@ SOFTWARE.
 #define XtNmajorColor "majorColor"
 #define XtNminorColor "minorColor"
 
-		/* circular: Make a circular clock even if window is not square */
-#define XtNcircular "circular"
+		/* proportional: Make a proportional clock even if the window is
+		   not square */
+#define XtNproportional "proportional"
 
 #define XtRXftColor "XftColor"
 

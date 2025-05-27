@@ -123,7 +123,7 @@ typedef struct {
 	 XftColor	sec_color;
 	 XftColor	major_color;
 	 XftColor	minor_color;
-	 Boolean	circular;
+	 Boolean	proportional;
 	 XftFont	*face;
 	 XRenderPictFormat  *mask_format;
 

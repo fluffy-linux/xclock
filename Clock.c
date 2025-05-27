@@ -194,8 +194,8 @@ static XtResource resources[] = {
      offset(major_color), XtRString, XtDefaultForeground},
     {XtNminorColor, XtCForeground, XtRXftColor, sizeof(XftColor),
      offset(minor_color), XtRString, XtDefaultForeground},
-    {XtNcircular, XtCBoolean, XtRBoolean, sizeof(Boolean),
-     offset(circular), XtRImmediate, (XtPointer) FALSE},
+    {XtNproportional, XtCBoolean, XtRBoolean, sizeof(Boolean),
+     offset(proportional), XtRImmediate, (XtPointer) FALSE},
     {XtNface, XtCFace, XtRXftFont, sizeof(XftFont *),
      offset(face), XtRString, ""},
 #endif
@@ -1216,7 +1216,7 @@ Resize(Widget gw)
 #ifdef XRENDER
     w->clock.x_scale = 0.45 * w->core.width;
     w->clock.y_scale = 0.45 * w->core.height;
-    if (w->clock.circular)
+    if (w->clock.proportional)
         w->clock.x_scale = w->clock.y_scale =
             min(w->clock.x_scale, w->clock.y_scale);
     w->clock.x_off = 0.5 * w->core.width;
@@ -2119,7 +2119,7 @@ SetValues(Widget gcurrent, Widget grequest, Widget gnew,
         redisplay = True;
     if (new->clock.sharp != current->clock.sharp)
         redisplay = True;
-    if (new->clock.circular != current->clock.circular)
+    if (new->clock.proportional != current->clock.proportional)
         redisplay = True;
     if (new->clock.render != current->clock.render)
         redisplay = True;
