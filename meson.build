@@ -81,7 +81,7 @@ dep_libxaw = dependency('xaw7', required: true)
 dep_libxmu = dependency('xmu', required: true)
 dep_libx11 = dependency('x11', required: true)
 dep_xproto = dependency('xproto', required: true, version: '>= 7.0.17')
-deps = [dep_libxaw, dep_libxmu, dep_libx11, dep_xproto]
+deps = [dep_libxaw, dep_libxmu, dep_libx11, dep_xproto, dep_iconv]
 
 # Optional dependencies
 extra_deps = []
