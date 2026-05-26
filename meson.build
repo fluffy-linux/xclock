@@ -43,6 +43,7 @@ if cc.has_argument('-fno-strict-aliasing')
 endif
 
 # Checks for library functions.
+conf.set('HAVE_XLOCALE_H', cc.has_header('xlocale.h') ? '1' : false)
 conf.set('HAVE_STRLCPY', cc.has_function('strlcpy') ? '1' : false)
 conf.set('HAVE_GETPID', cc.has_function('getpid') ? '1' : false)
 conf.set('HAVE_NL_LANGINFO', cc.has_function('nl_langinfo') ? '1' : false)

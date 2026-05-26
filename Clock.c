@@ -112,6 +112,9 @@ SOFTWARE.
 #ifndef NO_I18N
 #include <stdlib.h>             /* for getenv() */
 #include <locale.h>
+#if defined(HAVE_XLOCALE_H)
+#include <xlocale.h>
+#endif
 extern Boolean no_locale;       /* if True, use old (unlocalized) behaviour */
 #endif
 
