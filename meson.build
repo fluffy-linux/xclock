@@ -139,7 +139,12 @@ summary('appdefaultdir', appdefaultdir)
 
 # App default files  (*.ad)
 install_data(
- ['app-defaults/XClock', 'app-defaults/XClock-color'],
+ [
+   'app-defaults/XClock',
+   'app-defaults/XClock-color',
+   'app-defaults/XClock-ampm',
+   'app-defaults/XClock-grandfather',
+ ],
  install_dir: appdefaultdir,
 )
 
