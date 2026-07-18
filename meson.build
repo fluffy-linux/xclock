@@ -25,7 +25,7 @@
 project(
   'xclock',
   'c',
-  version: '1.2.0',
+  version: '1.2.1',
   license: 'MIT-open-group AND HPND AND MIT',
   license_files: 'COPYING',
   meson_version: '>= 1.3.0',
